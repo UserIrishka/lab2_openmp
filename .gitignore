@@ -1,0 +1,5 @@
+task2/hull
+task3/dirichlet
+*.o
+.claude/
+.cursor/
