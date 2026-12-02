@@ -1,9 +1,9 @@
 #!/bin/bash
 THREADS=${THREADS:-"1 2 4"}
-NS=${NS:-"32 64 128 256"}
-EPS=${EPS:-"1e-6"}
+NS=${NS:-"32 64 96 128"}
+EPS=${EPS:-"1e-4"}
 BLOCK=${BLOCK:-"16"}
-REPEATS=${REPEATS:-3}
+REPEATS=${REPEATS:-2}
 
 make -s dirichlet
 mkdir -p results
@@ -13,7 +13,7 @@ for n in $NS; do
   for p in $THREADS; do
     best=""
     for r in $(seq 1 "$REPEATS"); do
-      ./dirichlet "$p" "$n" "$EPS" "$BLOCK" 1 >/dev/null 2> /tmp/dirichlet_bench.err
+      ./dirichlet "$p" "$n" "$EPS" "$BLOCK" >/dev/null 2> /tmp/dirichlet_bench.err
       t=$(sed -n 's/.*time=\([0-9.]*\).*/\1/p' /tmp/dirichlet_bench.err | head -1)
       if [ -n "$t" ]; then
         if [ -z "$best" ] || awk -v a="$t" -v b="$best" 'BEGIN{exit !(a < b)}'; then

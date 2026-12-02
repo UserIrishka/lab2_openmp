@@ -182,7 +182,7 @@ static void print_hull(Node *h) {
     printf("%d\n", cnt);
     v = h;
     do {
-        printf("%.10g %.10g\n", v->p.x, v->p.y);
+        printf("%.17g %.17g\n", v->p.x, v->p.y);
         v = v->next;
     } while (v != h);
 }
@@ -227,10 +227,9 @@ int main(int argc, char **argv) {
         }
     }
 
-    qsort(pts, (size_t)N, sizeof(Point), cmp_point);
-
     double t0, t1;
     GET_TIME(t0);
+    qsort(pts, (size_t)N, sizeof(Point), cmp_point);
     Node *hull = NULL;
     #pragma omp parallel num_threads(thread_count)
     {
